@@ -1,7 +1,11 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-DATABASE_URL = "sqlite:///./crediwise.db"
+DATABASE_URL = ("sqlite:////tmp/crediwise.db"
+    if os.environ.get("VERCEL")
+    else "sqlite:///./crediwise.db"
+)
 
 engine = create_engine(
     DATABASE_URL,
